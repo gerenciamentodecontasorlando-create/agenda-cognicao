@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Agenda PWA + Livro Caixa + Arquivos + PDF premium (offline-first)" />
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/brain.svg" type="image/svg+xml">
+  <title>Agenda Cérebro + Caixa</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">
+    <img src="./icons/brain.svg" class="brandIcon">
+    <div>
+      <div class="brandTitle">Agenda Cérebro + Caixa</div>
+      <div class="brandSub">Agenda • Livro Caixa • Arquivos • PDF Premium</div>
+    </div>
+  </div>
+  <div class="topActions">
+    <button id="btnToday" class="btn ghost">Hoje</button>
+    <button id="btnBackup" class="btn ghost">Backup</button>
+    <label class="btn ghost">
+      Restaurar<input type="file" id="restoreFile" hidden>
+    </label>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="agenda">Agenda</button>
+  <button class="tab" data-tab="caixa">Livro Caixa</button>
+  <button class="tab" data-tab="arquivos">Arquivos</button>
+  <button class="tab" data-tab="relatorios">Relatórios</button>
+</nav>
+
+<main id="agenda" class="panel active">
+  <h2>Agenda diária</h2>
+  <input id="agendaTitle" placeholder="Título do dia">
+  <textarea id="agendaText" placeholder="Anotações do dia"></textarea>
+  <button id="saveAgenda" class="btn">Salvar agenda</button>
+</main>
+
+<main id="caixa" class="panel">
+  <h2>Livro Caixa</h2>
+  <input id="cxDesc" placeholder="Descrição">
+  <input id="cxValor" type="number" placeholder="Valor">
+  <select id="cxTipo">
+    <option value="entrada">Entrada</option>
+    <option value="saida">Saída</option>
+  </select>
+  <button id="addCx" class="btn">Adicionar</button>
+  <ul id="cxList"></ul>
+</main>
+
+<main id="arquivos" class="panel">
+  <h2>Arquivos</h2>
+  <input type="file" id="fileInput">
+  <ul id="fileList"></ul>
+</main>
+
+<main id="relatorios" class="panel">
+  <h2>Relatórios PDF</h2>
+  <button id="pdfAgenda" class="btn">PDF Agenda</button>
+  <button id="pdfCaixa" class="btn">PDF Caixa</button>
+  <button id="pdfTudo" class="btn">PDF Completo</button>
+</main>
+
+<footer class="footer">Offline • IndexedDB • PWA</footer>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
